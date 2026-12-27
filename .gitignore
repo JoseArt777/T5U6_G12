@@ -1,0 +1,25 @@
+# Material de apoyo y referencias (raíz del repositorio)
+/image.png
+/image copy*.png
+/Unidad-6-Construccion-e-implementacion-del-software.pdf
+
+# .NET / ASP.NET Core
+bin/
+obj/
+.nuget/
+.local/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+.idea/
+TestResults/
+
+# SQLite local
+*.db
+*.db-shm
+*.db-wal
+
+# macOS
+.DS_Store
