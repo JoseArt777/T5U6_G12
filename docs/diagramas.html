@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini PideYa — Diagramas UML (Tarea 5 · Unidad 6)</title>
+<style>
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    color: #1f2937;
+    background: #ffffff;
+  }
+  .page {
+    page-break-after: always;
+    padding: 8px 12px 16px;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    color: #111827;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #4b5563;
+    border-bottom: 2px solid #7c2d12;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  .note {
+    font-size: 11px;
+    color: #374151;
+    margin-top: 8px;
+  }
+  .members-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #7c2d12;
+    border-radius: 4px;
+    font-size: 10.5px;
+    color: #1e293b;
+  }
+  .members-bar strong { color: #7c2d12; }
+  .cls-title { font-weight: 700; font-size: 12px; fill: #0f172a; }
+  .cls-stereo { font-size: 9.5px; fill: #475569; font-style: italic; }
+  .cls-text { font-size: 9.5px; fill: #1e293b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .edge-lbl { font-size: 9.5px; fill: #334155; font-weight: 600; }
+  .node-sub { font-size: 10px; fill: #475569; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: DIAGRAMA DE CLASES MVC -->
+<section class="page">
+  <h1>1. Diagrama de clases MVC — Mini PideYa</h1>
+  <div class="subtitle">Tarea 5 · Unidad 6 · Solución <code>PideYa.slnx</code> (.NET 10 + ASP.NET Core MVC + EF Core SQLite) · Grupo 12</div>
+
+  <svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M1,1 L8,5 L1,9" fill="none" stroke="#334155" stroke-width="1.4"/>
+      </marker>
+      <marker id="tri-open" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+        <path d="M1,1 L10,6 L1,11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+      </marker>
+      <marker id="diamond" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+        <path d="M1,5 L7,1 L13,5 L7,9 Z" fill="#334155" stroke="#334155" stroke-width="1"/>
+      </marker>
+    </defs>
+
+    <!-- VISTAS (LEFT) -->
+    <g transform="translate(24,30)">
+      <rect width="210" height="58" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="210" y2="30" stroke="#4f46e5" stroke-width="1"/>
+      <text x="105" y="13" text-anchor="middle" class="cls-stereo">«view»</text>
+      <text x="105" y="25" text-anchor="middle" class="cls-title">Crear.cshtml</text>
+      <text x="10" y="47" class="cls-text">@model CrearPedidoVm</text>
+    </g>
+
+    <g transform="translate(24,108)">
+      <rect width="210" height="58" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="210" y2="30" stroke="#4f46e5" stroke-width="1"/>
+      <text x="105" y="13" text-anchor="middle" class="cls-stereo">«view»</text>
+      <text x="105" y="25" text-anchor="middle" class="cls-title">Detalle.cshtml</text>
+      <text x="10" y="47" class="cls-text">@model PedidoDetalleVm</text>
+    </g>
+
+    <g transform="translate(24,186)">
+      <rect width="210" height="58" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="210" y2="30" stroke="#4f46e5" stroke-width="1"/>
+      <text x="105" y="13" text-anchor="middle" class="cls-stereo">«view»</text>
+      <text x="105" y="25" text-anchor="middle" class="cls-title">MisPedidos.cshtml</text>
+      <text x="10" y="47" class="cls-text">@model List&lt;MisPedidosItemVm&gt;</text>
+    </g>
+
+    <!-- CONTROLLER (CENTER) -->
+    <g transform="translate(360,55)">
+      <rect width="315" height="128" rx="4" fill="#fff1f2" stroke="#9f1239" stroke-width="2"/>
+      <line x1="0" y1="34" x2="315" y2="34" stroke="#9f1239" stroke-width="1.2"/>
+      <text x="157" y="14" text-anchor="middle" class="cls-stereo">«controller»</text>
+      <text x="157" y="27" text-anchor="middle" class="cls-title">PedidosController</text>
+      <text x="10" y="52" class="cls-text">- pedidos: IPedidoService</text>
+      <line x1="0" y1="60" x2="315" y2="60" stroke="#9f1239" stroke-width="0.8"/>
+      <text x="10" y="76" class="cls-text">+ Crear(): Task&lt;IActionResult&gt; [GET]</text>
+      <text x="10" y="91" class="cls-text">+ Crear(vm): Task&lt;IActionResult&gt; [POST]</text>
+      <text x="10" y="106" class="cls-text">+ Detalle(id): Task&lt;IActionResult&gt; [GET]</text>
+      <text x="10" y="121" class="cls-text">+ MisPedidos(carne): Task&lt;IActionResult&gt;</text>
+    </g>
+
+    <!-- VIEWMODELS (RIGHT) -->
+    <g transform="translate(810,24)">
+      <rect width="280" height="74" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="280" y2="30" stroke="#ca8a04" stroke-width="1"/>
+      <text x="140" y="13" text-anchor="middle" class="cls-stereo">«viewmodel»</text>
+      <text x="140" y="25" text-anchor="middle" class="cls-title">CrearPedidoVm</text>
+      <text x="10" y="45" class="cls-text">+ Carne: string [Required]</text>
+      <text x="10" y="57" class="cls-text">+ ProductoId: int [Range(1, Max)]</text>
+      <text x="10" y="69" class="cls-text">+ Cantidad: int [Range(1, 10)]</text>
+    </g>
+
+    <g transform="translate(810,112)">
+      <rect width="280" height="68" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+      <line x1="0" y1="28" x2="280" y2="28" stroke="#ca8a04" stroke-width="1"/>
+      <text x="140" y="12" text-anchor="middle" class="cls-stereo">«viewmodel»</text>
+      <text x="140" y="24" text-anchor="middle" class="cls-title">PedidoDetalleVm</text>
+      <text x="10" y="42" class="cls-text">+ PedidoId: int · Carne: string</text>
+      <text x="10" y="54" class="cls-text">+ Fecha: DateTime · Estado: string</text>
+      <text x="10" y="66" class="cls-text">+ Total: decimal · Lineas: List</text>
+    </g>
+
+    <g transform="translate(810,194)">
+      <rect width="280" height="74" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+      <line x1="0" y1="28" x2="280" y2="28" stroke="#ca8a04" stroke-width="1"/>
+      <text x="140" y="12" text-anchor="middle" class="cls-stereo">«viewmodel»</text>
+      <text x="140" y="24" text-anchor="middle" class="cls-title">MisPedidosItemVm</text>
+      <text x="10" y="42" class="cls-text">+ PedidoId: int · Carne: string</text>
+      <text x="10" y="54" class="cls-text">+ Fecha · Estado · Total: decimal</text>
+      <text x="10" y="66" class="cls-text">+ PuedeRecoger: bool · ResumenLineas</text>
+    </g>
+
+    <!-- APPLICATION LAYER -->
+    <g transform="translate(360,248)">
+      <rect width="315" height="96" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="315" y2="30" stroke="#047857" stroke-width="1"/>
+      <text x="157" y="13" text-anchor="middle" class="cls-stereo">«interface»</text>
+      <text x="157" y="25" text-anchor="middle" class="cls-title">IPedidoService</text>
+      <text x="10" y="46" class="cls-text">+ ObtenerMenuActivoAsync()</text>
+      <text x="10" y="60" class="cls-text">+ CrearAsync(carne, productoId, cant)</text>
+      <text x="10" y="74" class="cls-text">+ DelDiaAsync(carne)</text>
+      <text x="10" y="88" class="cls-text">+ ObtenerPorIdAsync(id)</text>
+    </g>
+
+    <g transform="translate(810,295)">
+      <rect width="280" height="82" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="280" y2="30" stroke="#047857" stroke-width="1"/>
+      <text x="140" y="13" text-anchor="middle" class="cls-stereo">«service»</text>
+      <text x="140" y="25" text-anchor="middle" class="cls-title">PedidoService</text>
+      <text x="10" y="46" class="cls-text">- pedidoRepository: IPedidoRepository</text>
+      <text x="10" y="60" class="cls-text">- productoRepository: IProductoRepository</text>
+      <text x="10" y="74" class="cls-text">+ implementa IPedidoService</text>
+    </g>
+
+    <!-- REPOSITORIES -->
+    <g transform="translate(810,415)">
+      <rect width="280" height="66" rx="4" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.5"/>
+      <line x1="0" y1="28" x2="280" y2="28" stroke="#0369a1" stroke-width="1"/>
+      <text x="140" y="12" text-anchor="middle" class="cls-stereo">«interface»</text>
+      <text x="140" y="24" text-anchor="middle" class="cls-title">IPedidoRepository · IProductoRepository</text>
+      <text x="10" y="43" class="cls-text">BuscarAsync · DelDiaAsync · AgregarAsync</text>
+      <text x="10" y="57" class="cls-text">GuardarAsync · ListarActivosAsync</text>
+    </g>
+
+    <g transform="translate(810,494)">
+      <rect width="280" height="54" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="280" y2="30" stroke="#0369a1" stroke-width="1"/>
+      <text x="140" y="12" text-anchor="middle" class="cls-stereo">«repository» (EF Core + SQLite)</text>
+      <text x="140" y="25" text-anchor="middle" class="cls-title">PedidoRepositoryEf · ProductoRepositoryEf</text>
+      <text x="10" y="45" class="cls-text">- db: PideYaDbContext</text>
+    </g>
+
+    <!-- DOMAIN LAYER -->
+    <g transform="translate(24,395)">
+      <rect width="240" height="122" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+      <line x1="0" y1="30" x2="240" y2="30" stroke="#334155" stroke-width="1"/>
+      <text x="120" y="13" text-anchor="middle" class="cls-stereo">«entity»</text>
+      <text x="120" y="25" text-anchor="middle" class="cls-title">Pedido</text>
+      <text x="10" y="45" class="cls-text">+ Id: int · Carne: string</text>
+      <text x="10" y="58" class="cls-text">+ Fecha: DateTime · Estado</text>
+      <line x1="0" y1="65" x2="240" y2="65" stroke="#334155" stroke-width="0.8"/>
+      <text x="10" y="79" class="cls-text">+ AgregarLinea(producto, cant)</text>
+      <text x="10" y="92" class="cls-text">+ MarcarPagado() · MarcarListo()</text>
+      <text x="10" y="105" class="cls-text">+ Total(): decimal</text>
+    </g>
+
+    <g transform="translate(320,400)">
+      <rect width="210" height="104" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="210" y2="30" stroke="#334155" stroke-width="1"/>
+      <text x="105" y="13" text-anchor="middle" class="cls-stereo">«entity»</text>
+      <text x="105" y="25" text-anchor="middle" class="cls-title">LineaPedido</text>
+      <text x="10" y="45" class="cls-text">+ ProductoId · NombreProducto</text>
+      <text x="10" y="58" class="cls-text">+ PrecioUnitario: decimal</text>
+      <text x="10" y="71" class="cls-text">+ Cantidad: int</text>
+      <line x1="0" y1="78" x2="210" y2="78" stroke="#334155" stroke-width="0.8"/>
+      <text x="10" y="94" class="cls-text">+ Subtotal(): decimal</text>
+    </g>
+
+    <g transform="translate(570,400)">
+      <rect width="180" height="96" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+      <line x1="0" y1="30" x2="180" y2="30" stroke="#334155" stroke-width="1"/>
+      <text x="90" y="13" text-anchor="middle" class="cls-stereo">«entity»</text>
+      <text x="90" y="25" text-anchor="middle" class="cls-title">Producto</text>
+      <text x="10" y="45" class="cls-text">+ Id: int · Nombre: string</text>
+      <text x="10" y="58" class="cls-text">+ Precio: decimal · Activo</text>
+      <line x1="0" y1="65" x2="180" y2="65" stroke="#334155" stroke-width="0.8"/>
+      <text x="10" y="81" class="cls-text">+ Activar() · Desactivar()</text>
+    </g>
+
+    <g transform="translate(24,280)">
+      <rect width="170" height="78" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="28" x2="170" y2="28" stroke="#475569" stroke-width="1"/>
+      <text x="85" y="12" text-anchor="middle" class="cls-stereo">«enumeration»</text>
+      <text x="85" y="23" text-anchor="middle" class="cls-title">EstadoPedido</text>
+      <text x="10" y="41" class="cls-text">Creado · Pagado</text>
+      <text x="10" y="55" class="cls-text">Listo · Entregado</text>
+    </g>
+
+    <!-- RELATIONSHIPS -->
+    <!-- Controller -> Views -->
+    <line x1="360" y1="88" x2="236" y2="59" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <line x1="360" y1="118" x2="236" y2="136" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <line x1="360" y1="150" x2="236" y2="215" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <text x="275" y="64" class="edge-lbl">«render»</text>
+
+    <!-- Controller -> ViewModels -->
+    <line x1="675" y1="88" x2="808" y2="62" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <line x1="675" y1="120" x2="808" y2="146" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <line x1="675" y1="152" x2="808" y2="225" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <text x="720" y="66" class="edge-lbl">«create»</text>
+
+    <!-- Controller -> IPedidoService -->
+    <line x1="517" y1="183" x2="517" y2="246" stroke="#334155" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <text x="526" y="218" class="edge-lbl">«use»</text>
+
+    <!-- PedidoService ..|> IPedidoService -->
+    <line x1="810" y1="322" x2="677" y2="302" stroke="#334155" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#tri-open)"/>
+    <!-- PedidoService -> Repositories -->
+    <line x1="950" y1="377" x2="950" y2="413" stroke="#334155" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <text x="958" y="399" class="edge-lbl">«use»</text>
+
+    <!-- RepoEf ..|> IRepo -->
+    <line x1="950" y1="496" x2="950" y2="483" stroke="#334155" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#tri-open)"/>
+
+    <!-- IPedidoService -> Pedido -->
+    <path d="M405,344 L405,375 L180,375 L180,393" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <!-- Pedido *-- LineaPedido -->
+    <line x1="264" y1="452" x2="318" y2="452" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond)"/>
+    <text x="290" y="443" class="edge-lbl">1..*</text>
+    <!-- LineaPedido -> Producto -->
+    <line x1="530" y1="448" x2="568" y2="448" stroke="#334155" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <!-- Pedido -> EstadoPedido -->
+    <line x1="108" y1="395" x2="108" y2="360" stroke="#334155" stroke-width="1.3" marker-end="url(#arrow)"/>
+  </svg>
+  <div class="note">Fuente: proyectos en <code>src/PideYa.Domain</code>, <code>PideYa.Application</code>, <code>PideYa.Infrastructure</code> y <code>PideYa.Web</code>.</div>
+  <div class="members-bar">
+    <span><strong>Grupo 12:</strong></span>
+    <span>José Alexander López López · 202100305</span>
+    <span>Daniela Azucena Chinchilla López · 202300807</span>
+    <span>Karvin Armaldo Lago Pérez · 202200254</span>
+  </div>
+</section>
+
+<!-- PAGE 2: DIAGRAMA DE COMPONENTES -->
+<section class="page">
+  <h1>2. Diagrama de componentes — Mini PideYa</h1>
+  <div class="subtitle">Arquitectura en 4 proyectos dentro de <code>PideYa.slnx</code> · Cada flecha corresponde a una referencia real en los <code>.csproj</code></div>
+
+  <svg viewBox="0 0 1120 460" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M1,1 L8,5 L1,9" fill="none" stroke="#334155" stroke-width="1.5"/>
+      </marker>
+    </defs>
+
+    <!-- Web -->
+    <g transform="translate(60,70)">
+      <rect width="260" height="120" rx="6" fill="#fff1f2" stroke="#9f1239" stroke-width="2"/>
+      <rect x="220" y="12" width="26" height="20" fill="#fff" stroke="#9f1239" stroke-width="1.3"/>
+      <rect x="214" y="16" width="12" height="5" fill="#fff" stroke="#9f1239" stroke-width="1.2"/>
+      <rect x="214" y="24" width="12" height="5" fill="#fff" stroke="#9f1239" stroke-width="1.2"/>
+      <text x="115" y="34" text-anchor="middle" class="cls-stereo">«component»</text>
+      <text x="130" y="58" text-anchor="middle" class="cls-title" style="font-size:15px">PideYa.Web</text>
+      <text x="130" y="80" text-anchor="middle" class="node-sub">Controladores · Vistas Razor</text>
+      <text x="130" y="96" text-anchor="middle" class="node-sub">ViewModels · Program.cs (DI)</text>
+    </g>
+
+    <!-- Application -->
+    <g transform="translate(430,70)">
+      <rect width="260" height="120" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+      <rect x="220" y="12" width="26" height="20" fill="#fff" stroke="#047857" stroke-width="1.3"/>
+      <rect x="214" y="16" width="12" height="5" fill="#fff" stroke="#047857" stroke-width="1.2"/>
+      <rect x="214" y="24" width="12" height="5" fill="#fff" stroke="#047857" stroke-width="1.2"/>
+      <text x="115" y="34" text-anchor="middle" class="cls-stereo">«component»</text>
+      <text x="130" y="58" text-anchor="middle" class="cls-title" style="font-size:15px">PideYa.Application</text>
+      <text x="130" y="80" text-anchor="middle" class="node-sub">PedidoService · Casos de uso</text>
+      <text x="130" y="96" text-anchor="middle" class="node-sub">IPedidoService · I*Repository</text>
+    </g>
+
+    <!-- Infrastructure -->
+    <g transform="translate(800,150)">
+      <rect width="265" height="120" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <rect x="225" y="12" width="26" height="20" fill="#fff" stroke="#0369a1" stroke-width="1.3"/>
+      <rect x="219" y="16" width="12" height="5" fill="#fff" stroke="#0369a1" stroke-width="1.2"/>
+      <rect x="219" y="24" width="12" height="5" fill="#fff" stroke="#0369a1" stroke-width="1.2"/>
+      <text x="118" y="34" text-anchor="middle" class="cls-stereo">«component»</text>
+      <text x="132" y="58" text-anchor="middle" class="cls-title" style="font-size:15px">PideYa.Infrastructure</text>
+      <text x="132" y="80" text-anchor="middle" class="node-sub">PideYaDbContext · DbInitializer</text>
+      <text x="132" y="96" text-anchor="middle" class="node-sub">Repositorios EF Core (SQLite)</text>
+    </g>
+
+    <!-- Domain -->
+    <g transform="translate(430,295)">
+      <rect width="260" height="115" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="220" y="12" width="26" height="20" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+      <rect x="214" y="16" width="12" height="5" fill="#fff" stroke="#334155" stroke-width="1.2"/>
+      <rect x="214" y="24" width="12" height="5" fill="#fff" stroke="#334155" stroke-width="1.2"/>
+      <text x="115" y="34" text-anchor="middle" class="cls-stereo">«component»</text>
+      <text x="130" y="58" text-anchor="middle" class="cls-title" style="font-size:15px">PideYa.Domain</text>
+      <text x="130" y="80" text-anchor="middle" class="node-sub">Pedido · LineaPedido · Producto</text>
+      <text x="130" y="96" text-anchor="middle" class="node-sub">EstadoPedido · ReglaNegocioException</text>
+    </g>
+
+    <!-- External SQLite -->
+    <g transform="translate(835,340)">
+      <rect width="195" height="72" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,3"/>
+      <text x="97" y="22" text-anchor="middle" class="cls-stereo">«external»</text>
+      <text x="97" y="42" text-anchor="middle" class="cls-title" style="font-size:14px">SQLite</text>
+      <text x="97" y="59" text-anchor="middle" class="node-sub">Archivo pideya.db</text>
+    </g>
+
+    <!-- Connections -->
+    <!-- Web -> Application -->
+    <line x1="320" y1="130" x2="428" y2="130" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow2)"/>
+    <text x="374" y="120" text-anchor="middle" class="edge-lbl">IPedidoService</text>
+
+    <!-- Web -> Infrastructure (DI) -->
+    <path d="M190,70 L190,28 L932,28 L932,148" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow2)"/>
+    <text x="560" y="20" text-anchor="middle" class="edge-lbl">Registro DI en Program.cs (AddDbContext + AddScoped)</text>
+
+    <!-- Application -> Domain -->
+    <line x1="560" y1="190" x2="560" y2="293" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow2)"/>
+    <text x="582" y="246" class="edge-lbl">«use»</text>
+
+    <!-- Infrastructure -> Application -->
+    <path d="M800,190 L745,190 L745,130 L692,130" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow2)"/>
+    <text x="752" y="106" text-anchor="middle" class="edge-lbl">IPedidoRepository</text>
+    <text x="752" y="119" text-anchor="middle" class="edge-lbl">IProductoRepository</text>
+
+    <!-- Infrastructure -> Domain -->
+    <path d="M800,245 L745,245 L745,350 L692,350" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow2)"/>
+    <text x="752" y="340" class="edge-lbl">«use»</text>
+
+    <!-- Infrastructure -> SQLite -->
+    <line x1="932" y1="270" x2="932" y2="338" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow2)"/>
+    <text x="942" y="310" class="edge-lbl">EF Core SQLite</text>
+  </svg>
+  <div class="note">Referencias de proyectos: <code>Web → Application, Infrastructure</code> · <code>Application → Domain</code> · <code>Infrastructure → Application, Domain</code>.</div>
+  <div class="members-bar">
+    <span><strong>Grupo 12:</strong></span>
+    <span>José Alexander López López · 202100305</span>
+    <span>Daniela Azucena Chinchilla López · 202300807</span>
+    <span>Karvin Armaldo Lago Pérez · 202200254</span>
+  </div>
+</section>
+
+<!-- PAGE 3: DIAGRAMA DE DESPLIEGUE -->
+<section class="page">
+  <h1>3. Diagrama de despliegue — Mini PideYa</h1>
+  <div class="subtitle">Ejecución local en .NET 10 (Kestrel) con persistencia SQLite · Nodo = hardware/entorno · Artefacto = salida del build</div>
+
+  <svg viewBox="0 0 1120 460" xmlns="http://www.w3.org/2000/svg">
+    <!-- DEVICE: CLIENT -->
+    <g transform="translate(45,110)">
+      <polygon points="0,16 18,0 268,0 268,200 250,216 0,216" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="0,16 250,16 268,0 18,0" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+      <line x1="250" y1="16" x2="250" y2="216" stroke="#334155" stroke-width="1.2"/>
+      <text x="125" y="42" text-anchor="middle" class="cls-stereo">«device»</text>
+      <text x="125" y="60" text-anchor="middle" class="cls-title" style="font-size:14px">Laptop o celular</text>
+
+      <rect x="20" y="84" width="210" height="106" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+      <text x="125" y="106" text-anchor="middle" class="cls-stereo">«executionEnvironment»</text>
+      <text x="125" y="126" text-anchor="middle" class="cls-title">Navegador Web</text>
+      <text x="125" y="148" text-anchor="middle" class="node-sub">HTML · CSS (Bootstrap)</text>
+      <text x="125" y="164" text-anchor="middle" class="node-sub">JS (jQuery Validation)</text>
+    </g>
+
+    <!-- NODE: SERVER / HOST -->
+    <g transform="translate(390,48)">
+      <polygon points="0,18 22,0 412,0 412,330 390,348 0,348" fill="#fef2f2" stroke="#9f1239" stroke-width="2"/>
+      <polygon points="0,18 390,18 412,0 22,0" fill="#fecdd3" stroke="#9f1239" stroke-width="1.2"/>
+      <line x1="390" y1="18" x2="390" y2="348" stroke="#9f1239" stroke-width="1.2"/>
+      <text x="195" y="44" text-anchor="middle" class="cls-stereo">«node»</text>
+      <text x="195" y="62" text-anchor="middle" class="cls-title" style="font-size:14px">Equipo local / Servidor (macOS · Linux · Windows)</text>
+
+      <rect x="22" y="82" width="346" height="242" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+      <text x="195" y="104" text-anchor="middle" class="cls-stereo">«executionEnvironment»</text>
+      <text x="195" y="122" text-anchor="middle" class="cls-title">ASP.NET Core 10 Runtime (Kestrel)</text>
+
+      <!-- Artifacts -->
+      <rect x="42" y="140" width="306" height="58" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <text x="195" y="159" text-anchor="middle" class="cls-stereo">«artifact»</text>
+      <text x="195" y="176" text-anchor="middle" class="cls-title">PideYa.Web.dll + 3 DLL</text>
+      <text x="195" y="191" text-anchor="middle" class="node-sub">(Application, Domain, Infrastructure)</text>
+
+      <rect x="42" y="210" width="306" height="44" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <text x="195" y="228" text-anchor="middle" class="cls-stereo">«artifact»</text>
+      <text x="195" y="245" text-anchor="middle" class="cls-title">appsettings.json</text>
+
+      <rect x="42" y="266" width="306" height="44" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <text x="195" y="284" text-anchor="middle" class="cls-stereo">«artifact»</text>
+      <text x="195" y="301" text-anchor="middle" class="cls-title">wwwroot/ (CSS, JS, Bootstrap)</text>
+    </g>
+
+    <!-- NODE: SQLITE STORAGE -->
+    <g transform="translate(888,145)">
+      <polygon points="0,16 18,0 208,0 208,140 190,156 0,156" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+      <polygon points="0,16 190,16 208,0 18,0" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+      <line x1="190" y1="16" x2="190" y2="156" stroke="#b45309" stroke-width="1.2"/>
+      <text x="95" y="42" text-anchor="middle" class="cls-stereo">«node»</text>
+      <text x="95" y="60" text-anchor="middle" class="cls-title">Sistema de archivos</text>
+
+      <rect x="18" y="80" width="154" height="58" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+      <text x="95" y="100" text-anchor="middle" class="cls-stereo">«artifact»</text>
+      <text x="95" y="119" text-anchor="middle" class="cls-title">pideya.db</text>
+      <text x="95" y="132" text-anchor="middle" class="node-sub">(SQLite)</text>
+    </g>
+
+    <!-- LINKS -->
+    <line x1="313" y1="218" x2="390" y2="218" stroke="#334155" stroke-width="2"/>
+    <text x="351" y="208" text-anchor="middle" class="edge-lbl">«HTTP»</text>
+
+    <line x1="802" y1="226" x2="888" y2="226" stroke="#b45309" stroke-width="2"/>
+    <text x="845" y="214" text-anchor="middle" class="edge-lbl">«SQLite»</text>
+    <text x="845" y="242" text-anchor="middle" class="node-sub" style="font-size:8.2px">EF Core</text>
+  </svg>
+  <div class="note">Configuración en <code>src/PideYa.Web/appsettings.json</code> (<code>"Data Source=pideya.db"</code>).</div>
+  <div class="members-bar">
+    <span><strong>Grupo 12:</strong></span>
+    <span>José Alexander López López · 202100305</span>
+    <span>Daniela Azucena Chinchilla López · 202300807</span>
+    <span>Karvin Armaldo Lago Pérez · 202200254</span>
+  </div>
+</section>
+
+</body>
+</html>
